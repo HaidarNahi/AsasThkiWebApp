@@ -1,19 +1,16 @@
 {
-  "name": "Asas Thaki — The Intelligent Foundation",
+  "name": "Asas Thaki — The Smart Foundation",
   "short_name": "Asas Thaki",
-  "description": "Software solutions company engineering cloud platforms, custom software and intelligent systems.",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
-  "background_color": "#05070a",
-  "theme_color": "#05070a",
+  "description": "Elite software engineering — web & mobile apps, AI integration, and enterprise ERP systems.",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["business", "productivity", "developer"],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05080f",
+  "theme_color": "#05080f",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
