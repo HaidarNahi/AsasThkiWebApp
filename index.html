@@ -384,7 +384,27 @@
               </dl>
             </div>
 
-            <form class="form reveal" id="contactForm" novalidate data-spotlight>
+            <!--
+              Netlify Forms: the platform detects this form in the deployed HTML
+              at build time. Submissions land in the Netlify dashboard and can
+              notify any address. The JS posts it over fetch (see form.js), so
+              `form-name` has to travel in the body — hence the hidden input.
+            -->
+            <form
+              class="form reveal"
+              id="contactForm"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              novalidate
+              data-spotlight
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <p hidden aria-hidden="true">
+                <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+              </p>
+
               <div class="field">
                 <input type="text" id="fName" name="name" required placeholder=" " autocomplete="name" data-cursor="text" />
                 <label for="fName" data-i18n="contact.name">Name</label>
@@ -417,6 +437,11 @@
 
               <p class="form__ok" id="formOk" role="status" data-i18n="contact.success">
                 Message received. We will be in touch within one business day.
+              </p>
+
+              <p class="form__err" id="formErr" role="alert">
+                <span data-i18n="contact.errSend">That didn’t send. Please email us directly:</span>
+                <a href="mailto:sales@asasthaki.dev">sales@asasthaki.dev</a>
               </p>
             </form>
           </div>

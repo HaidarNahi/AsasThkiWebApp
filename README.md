@@ -89,17 +89,25 @@ reality before this goes live — they're claims, and they're in
 
 ## Contact form
 
-There is no backend. By default the form validates, then opens a pre-filled mail draft
-to `sales@asasthaki.dev`, so messages actually arrive.
+Submissions go to **Netlify Forms** — no third-party service and no backend of our own.
+The form carries `data-netlify="true"` plus a hidden `form-name` input, and `form.js`
+POSTs it url-encoded to the site's own origin, which is how Netlify captures a
+submission sent over `fetch` instead of a native form navigation. A honeypot field
+(`bot-field`) catches the simplest bots.
 
-To POST to a real endpoint instead, add it to the form in `index.html`:
+**This needs one step in the Netlify UI:** open the deployed site, submit the form once,
+then go to *Site configuration → Forms* and add a notification so submissions reach an
+inbox. They're stored in the dashboard either way. The free tier allows 100 submissions
+per month.
 
-```html
-<form class="form" id="contactForm" novalidate data-spotlight data-endpoint="https://…">
-```
+Delivery order, first configured route wins:
 
-It will send JSON (`name`, `email`, `company`, `message`) and fall back to the mail
-draft if the request fails.
+1. `data-endpoint="https://…"` on the form — POSTs JSON (`name`, `email`, `company`,
+   `message`) to your own handler.
+2. `data-netlify="true"` — Netlify Forms, as above.
+
+If delivery fails the form shows an error with a mailto link. It deliberately does **not**
+show the success state for a message nobody received.
 
 ## Structure
 

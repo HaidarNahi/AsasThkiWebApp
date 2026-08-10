@@ -454,3 +454,18 @@ body.has-custom-cursor [data-cursor] {
   opacity: 0.45;
   pointer-events: none;
 }
+
+/* Delivery failed — never let a lost message look like a sent one. */
+.form__err {
+  font-size: var(--step--1);
+  color: #ff9b9b;
+  display: none;
+}
+.form.is-failed .form__err {
+  display: block;
+}
+.form__err a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
