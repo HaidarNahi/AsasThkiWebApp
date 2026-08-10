@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Canonical host — keep one indexable origin.
+[[redirects]]
+  from = "https://www.asasthaki.dev/*"
+  to = "https://asasthaki.dev/:splat"
+  status = 301
+  force = true
+
+# Deliberately NO catch-all `/* -> /index.html 200` rule.
+#
+# This is a single page with hash links, not a client-routed SPA, and Vite is
+# configured with `base: './'` so built assets are referenced relatively. A
+# catch-all would serve the shell at, say, /pricing, where `./assets/…` then
+# resolves to /pricing/assets/… and every asset 404s. Unknown paths should just
+# 404 — which is also the honest answer for a one-page site.
+
+# Header rules live in public/_headers so they travel with the build output and
+# work on any Netlify-compatible host without being duplicated here.
