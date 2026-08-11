@@ -1,0 +1,10 @@
+# Canonical host — keep one indexable origin.
+#
+# This lives here rather than in netlify.toml so it ships *inside* the build
+# output. netlify.toml sits at the repo root and is only read on Git-triggered
+# builds; a manual drag-and-drop deploy of dist/ would never see it.
+https://www.asasthaki.dev/*  https://asasthaki.dev/:splat  301!
+
+# Deliberately no `/*  /index.html  200` catch-all. This is a single page with
+# hash links, and Vite builds with `base: './'`, so serving the shell at
+# /anything would make ./assets/… resolve to /anything/assets/… and 404.
