@@ -467,7 +467,3 @@ export const stats = [
   { value: 1, suffix: '', key: 'about.stat3' },
   { value: 100, suffix: '%', key: 'about.stat4' },
 ];
-
-export const contactInfo = {
-  email: 'sales@asasthaki.dev',
-};
