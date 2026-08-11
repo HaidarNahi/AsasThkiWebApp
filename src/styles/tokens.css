@@ -1,68 +1,126 @@
-/**
- * Design tokens — mirrors src/lib/brand.ts.
- * Keep the two in sync when rebranding.
- */
+/* ==========================================================================
+   Asas Thaki — Design tokens
+   Brand: #1E3A8A (foundation navy) · #00AEFF (smart cyan)
+   ========================================================================== */
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F,
+    U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Plex Mono';
+  src: url('/fonts/IBMPlexMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plex Mono';
+  src: url('/fonts/IBMPlexMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plex Mono';
+  src: url('/fonts/IBMPlexMono-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plex Arabic';
+  src: url('/fonts/IBMPlexSansArabic-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plex Arabic';
+  src: url('/fonts/IBMPlexSansArabic-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plex Arabic';
+  src: url('/fonts/IBMPlexSansArabic-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plex Arabic';
+  src: url('/fonts/IBMPlexSansArabic-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
 
 :root {
-  /* ---- Colour ------------------------------------------------------- */
-  --c-base: #05070a;
-  --c-base-elevated: #0a0e14;
-  --c-base-soft: #111823;
+  /* ---------- Brand ---------- */
+  --brand-deep: #1e3a8a;
+  --brand: #00aeff;
+  --brand-soft: #67d3ff;
+  --brand-dim: #0b6fa8;
 
-  --c-primary: #4de8ff;
-  --c-primary-deep: #12a7c9;
-  --c-secondary: #1e6bff;
-  --c-secondary-deep: #0b2f7a;
-  --c-accent: #ffb65c;
+  /* ---------- Surfaces ---------- */
+  --void: #04060d;
+  --bg: #05080f;
+  --bg-alt: #070b16;
+  --surface: rgba(255, 255, 255, 0.028);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-brand: rgba(0, 174, 255, 0.32);
 
-  --c-text: #eaf4ff;
-  --c-text-muted: #8ea3bd;
-  --c-text-faint: #4a5a70;
+  /* ---------- Text ---------- */
+  --text: #eaf1fb;
+  --text-2: #a9b8d0;
+  --text-3: #6b7c99;
 
-  --c-line: rgba(234, 244, 255, 0.12);
-  --c-line-strong: rgba(234, 244, 255, 0.24);
-  --c-glass: rgba(234, 244, 255, 0.04);
-  --c-glass-strong: rgba(234, 244, 255, 0.07);
+  /* ---------- Effects ---------- */
+  --glow-brand: 0 0 0 1px rgba(0, 174, 255, 0.25), 0 8px 40px -8px rgba(0, 174, 255, 0.45);
+  --shadow-lift: 0 24px 70px -30px rgba(0, 0, 0, 0.9);
+  --grad-brand: linear-gradient(100deg, var(--brand-soft), var(--brand) 45%, #2f6bff 100%);
+  --grad-line: linear-gradient(90deg, transparent, var(--line-strong) 18%, var(--line-strong) 82%, transparent);
 
-  /* ---- Type --------------------------------------------------------- */
-  --f-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
-  --f-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
-  --f-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
-  --f-arabic: 'IBM Plex Sans Arabic', var(--f-body);
+  /* ---------- Typography ---------- */
+  --font-sans: 'Inter', 'Plex Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Fluid display scale — clamps against viewport width so the wordmark
-     stays edge-to-edge from 360px to 2560px without breakpoints. */
-  --t-hero: clamp(3.5rem, 15.5vw, 17rem);
-  --t-display: clamp(2.5rem, 7vw, 6.5rem);
-  --t-h2: clamp(2rem, 4.6vw, 4rem);
-  --t-h3: clamp(1.35rem, 2.2vw, 2rem);
-  --t-lede: clamp(1.05rem, 1.55vw, 1.5rem);
-  --t-body: clamp(0.975rem, 1.05vw, 1.075rem);
-  --t-small: 0.8125rem;
-  --t-label: 0.6875rem;
+  --step--1: clamp(0.78rem, 0.74rem + 0.18vw, 0.875rem);
+  --step-0: clamp(0.95rem, 0.9rem + 0.22vw, 1.06rem);
+  --step-1: clamp(1.12rem, 1.02rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.4rem, 1.2rem + 1vw, 2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3.1rem);
+  --step-4: clamp(2.2rem, 1.6rem + 2.9vw, 3.9rem);
+  --step-5: clamp(2.7rem, 1.75rem + 4.1vw, 5.6rem);
 
-  --tracking-label: 0.24em;
-  --tracking-wide: 0.08em;
-  --tracking-hero: -0.035em;
+  /* ---------- Space & rhythm ---------- */
+  --gutter: clamp(1.15rem, 0.6rem + 2.6vw, 3.5rem);
+  --shell: 1360px;
+  --section-y: clamp(5rem, 3rem + 9vw, 11rem);
+  --radius: 16px;
+  --radius-lg: 26px;
 
-  /* ---- Space -------------------------------------------------------- */
-  --s-gutter: clamp(1.25rem, 4vw, 4.5rem);
-  --s-section: clamp(6rem, 14vh, 12rem);
-  --s-max: 88rem;
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur: 0.6s;
 
-  /* ---- Motion ------------------------------------------------------- */
-  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --e-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-  --e-soft: cubic-bezier(0.33, 1, 0.68, 1);
-  --d-fast: 0.32s;
-  --d-med: 0.6s;
-  --d-slow: 1.1s;
+  /* ---------- Live pointer channel (written by JS) ---------- */
+  --mx: 50vw;
+  --my: 50vh;
+  --mxn: 0.5; /* normalised 0..1 */
+  --myn: 0.5;
+  --scroll: 0;
+  --header-h: 76px;
+}
 
-  /* ---- Layering ----------------------------------------------------- */
-  --z-canvas: 0;
-  --z-content: 10;
-  --z-nav: 60;
-  --z-overlay: 80;
-  --z-intro: 100;
-  --z-cursor: 200;
+/* Arabic mode prefers the Arabic family first so latin numerals still match. */
+html[lang='ar'] {
+  --font-sans: 'Plex Arabic', 'Inter', system-ui, sans-serif;
 }

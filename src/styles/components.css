@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Components — cursor, buttons, reveals, form controls, shared bits
+   ========================================================================== */
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+.scroll-progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--grad-brand);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll));
+  box-shadow: 0 0 18px rgba(0, 174, 255, 0.7);
+}
+[dir='rtl'] .scroll-progress i {
+  transform-origin: right center;
+}
+
+/* ---------- Custom cursor ---------- */
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s linear;
+}
+.cursor.is-ready {
+  opacity: 1;
+}
+.cursor.is-out {
+  opacity: 0;
+}
+
+.cursor__trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.cursor__dot,
+.cursor__ring {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-radius: 999px;
+  will-change: transform;
+}
+
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--brand);
+  box-shadow: 0 0 12px rgba(0, 174, 255, 0.9);
+  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), opacity 0.2s linear;
+}
+
+.cursor__ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid rgba(0, 174, 255, 0.55);
+  display: grid;
+  place-items: center;
+  background: rgba(0, 174, 255, 0.04);
+  backdrop-filter: blur(1px);
+  transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out),
+    margin 0.35s var(--ease-out), border-color 0.3s linear, background-color 0.3s linear;
+}
+
+.cursor__label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #02121c;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+  white-space: nowrap;
+}
+
+/* -- states -- */
+.cursor[data-state='link'] .cursor__ring {
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 -31px;
+  border-color: rgba(0, 174, 255, 0.9);
+  background: rgba(0, 174, 255, 0.1);
+}
+.cursor[data-state='link'] .cursor__dot {
+  width: 0;
+  height: 0;
+}
+
+.cursor[data-state='view'] .cursor__ring {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-color: transparent;
+  background: var(--brand);
+}
+.cursor[data-state='view'] .cursor__dot {
+  width: 0;
+  height: 0;
+}
+.cursor[data-state='view'] .cursor__label {
+  opacity: 1;
+}
+
+.cursor[data-state='text'] .cursor__ring {
+  width: 2px;
+  height: 30px;
+  margin: -15px 0 0 -1px;
+  border-radius: 1px;
+  border-color: transparent;
+  background: var(--brand);
+}
+.cursor[data-state='text'] .cursor__dot {
+  opacity: 0;
+}
+
+/* Click ripple */
+.ripple {
+  position: fixed;
+  z-index: 199;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1px solid rgba(0, 174, 255, 0.8);
+  border-radius: 999px;
+  pointer-events: none;
+  animation: ripple 0.65s var(--ease-out) forwards;
+}
+@keyframes ripple {
+  to {
+    transform: scale(7);
+    opacity: 0;
+    border-width: 0.4px;
+  }
+}
+
+/* Native cursor stays hidden only where our own cursor is active. */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor input,
+body.has-custom-cursor textarea,
+body.has-custom-cursor [data-cursor] {
+  cursor: none;
+}
+
+/* ---------- Reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Per-character hero reveal */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+  /* Baseline-aligned inline-blocks reserve descender space and inflate the
+     line box — top alignment keeps each masked line tight to the glyphs. */
+  vertical-align: top;
+}
+.char {
+  display: inline-block;
+  vertical-align: top;
+  transform: translate3d(0, 105%, 0) rotate(4deg);
+  opacity: 0;
+  transition: transform 1s var(--ease-out), opacity 0.7s var(--ease-out);
+  transition-delay: var(--cd, 0ms);
+  will-change: transform;
+}
+.is-in .char,
+.char.is-in {
+  transform: none;
+  opacity: 1;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.72em 1.35em;
+  border-radius: 999px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out),
+    transform 0.35s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.btn--lg {
+  padding: 0.95em 1.7em;
+  font-size: var(--step-0);
+}
+
+.btn__arrow {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.4s var(--ease-out);
+}
+[dir='rtl'] .btn__arrow {
+  transform: scaleX(-1);
+}
+
+.btn--primary {
+  color: #02121c;
+  background: var(--brand);
+  box-shadow: 0 10px 34px -14px rgba(0, 174, 255, 0.9);
+}
+/* Liquid fill that sweeps from the pointer's edge on hover. */
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, #ffffff, var(--brand-soft));
+  transform: translate3d(0, 101%, 0);
+  transition: transform 0.5s var(--ease-out);
+}
+.btn--primary:hover {
+  box-shadow: 0 16px 46px -14px rgba(0, 174, 255, 1);
+}
+.btn--primary:hover::before {
+  transform: none;
+}
+.btn--primary:hover .btn__arrow {
+  transform: translateX(4px);
+}
+[dir='rtl'] .btn--primary:hover .btn__arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+.btn--ghost {
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.02);
+}
+.btn--ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(140px circle at var(--bx, 50%) var(--by, 50%), rgba(0, 174, 255, 0.28), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s linear;
+}
+.btn--ghost:hover {
+  border-color: var(--line-brand);
+}
+.btn--ghost:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Eyebrow / headings ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  color: var(--brand);
+  margin-block-end: 1.4rem;
+}
+.eyebrow i {
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.h2 {
+  font-size: var(--step-4);
+  max-width: 18ch;
+}
+
+.sect-head {
+  max-width: 780px;
+  margin-block-end: clamp(3rem, 1.5rem + 4vw, 5.5rem);
+}
+
+.sect-desc {
+  color: var(--text-2);
+  font-size: var(--step-1);
+  margin-block-start: 1.4rem;
+  max-width: 58ch;
+}
+
+.lead {
+  font-size: var(--step-1);
+  color: var(--text-2);
+  max-width: 56ch;
+}
+
+.section {
+  position: relative;
+  z-index: 2;
+  padding-block: var(--section-y);
+}
+
+/* Pointer-tracked sheen — driven by --sx/--sy written per element in JS. */
+[data-spotlight]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(340px circle at var(--sx, 50%) var(--sy, 0%), rgba(0, 174, 255, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s linear;
+}
+[data-spotlight].is-hot::after {
+  opacity: 1;
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.42em 0.9em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.02);
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s, transform 0.4s var(--ease-out);
+}
+.chip:hover {
+  color: var(--text);
+  border-color: var(--line-brand);
+  background: rgba(0, 174, 255, 0.08);
+}
+
+/* ---------- Form ---------- */
+.form {
+  position: relative;
+  padding: clamp(1.4rem, 0.9rem + 2vw, 2.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.014));
+  display: grid;
+  gap: 1.1rem;
+  isolation: isolate;
+}
+
+.field {
+  position: relative;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 1.5rem 1rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(4, 8, 16, 0.55);
+  color: var(--text);
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.6;
+}
+
+.field label {
+  position: absolute;
+  inset-block-start: 1.05rem;
+  inset-inline-start: 1.05rem;
+  color: var(--text-3);
+  font-size: var(--step-0);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.28s var(--ease-out), color 0.28s var(--ease-out);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--line-brand);
+  background: rgba(0, 174, 255, 0.045);
+  box-shadow: 0 0 0 4px rgba(0, 174, 255, 0.1);
+}
+
+.field input:focus + label,
+.field textarea:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:not(:placeholder-shown) + label {
+  transform: translateY(-0.72rem) scale(0.74);
+  color: var(--brand);
+}
+
+.field--err input,
+.field--err textarea {
+  border-color: rgba(255, 92, 92, 0.6);
+}
+
+.field__err {
+  font-size: var(--step--1);
+  color: #ff7b7b;
+  margin-block-start: 0.4rem;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.field--err .field__err {
+  opacity: 1;
+}
+
+.form__submit {
+  justify-self: start;
+  margin-block-start: 0.4rem;
+}
+[dir='rtl'] .form__submit {
+  justify-self: end;
+}
+
+.form__ok {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--brand);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s, transform 0.4s var(--ease-out);
+}
+.form.is-sent .form__ok {
+  opacity: 1;
+  transform: none;
+}
+.form.is-sent .form__submit {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Delivery failed — never let a lost message look like a sent one. */
+.form__err {
+  font-size: var(--step--1);
+  color: #ff9b9b;
+  display: none;
+}
+.form.is-failed .form__err {
+  display: block;
+}
+.form__err a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

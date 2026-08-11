@@ -1,13 +1,4 @@
 node_modules/
 dist/
-dist-debug/
-shots/
-*.local
-.env
-.env.*
-!.env.example
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
 *.log

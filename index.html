@@ -3,96 +3,491 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#05070a" />
 
-    <title>Asas Thaki — The Intelligent Foundation | Software Solutions</title>
+    <title>Asas Thaki — The Smart Foundation</title>
     <meta
       name="description"
-      content="Asas Thaki is a software solutions company engineering cloud platforms, custom software and intelligent systems — built on foundations that hold."
+      content="Asas Thaki is an elite software engineering studio. Web &amp; mobile apps, AI integration, and enterprise ERP systems — engineered to scale."
     />
-    <link rel="canonical" href="https://asasthaki.dev/" />
+    <meta name="theme-color" content="#05080f" />
+    <meta name="color-scheme" content="dark" />
 
-    <!-- Open Graph -->
+    <link rel="icon" type="image/svg+xml" href="/assets/img/logo-mark.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://asasthaki.dev/" />
+    <link rel="alternate" hreflang="en" href="https://asasthaki.dev/" />
+    <link rel="alternate" hreflang="ar" href="https://asasthaki.dev/?lang=ar" />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Asas Thaki" />
-    <meta property="og:title" content="Asas Thaki — The Intelligent Foundation" />
+    <meta property="og:title" content="Asas Thaki — The Smart Foundation" />
     <meta
       property="og:description"
-      content="Cloud architecture, custom software and applied intelligence. We build the part that holds the weight."
+      content="Elite software engineering. Web &amp; mobile apps, AI integration, and enterprise ERP systems — engineered to scale."
     />
-    <meta property="og:url" content="https://asasthaki.dev/" />
-    <meta property="og:image" content="https://asasthaki.dev/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en" />
-
-    <!-- Twitter / X -->
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:url" content="https://asasthaki.dev" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Asas Thaki — The Intelligent Foundation" />
+    <meta name="twitter:title" content="Asas Thaki — The Smart Foundation" />
     <meta
       name="twitter:description"
-      content="Cloud architecture, custom software and applied intelligence."
+      content="Elite software engineering. Web &amp; mobile apps, AI integration, and enterprise ERP systems — engineered to scale."
     />
-    <meta name="twitter:image" content="https://asasthaki.dev/og.png" />
+    <meta name="twitter:image" content="/og-image.png" />
 
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-Variable.woff2" crossorigin />
 
-    <!-- Paint the brand background before any CSS parses, so there is never
-         a white flash on a dark site. -->
-    <style>
-      html,
-      body {
-        background: #05070a;
-        margin: 0;
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Asas Thaki",
+        "alternateName": "أساس ذكي",
+        "url": "https://asasthaki.dev",
+        "logo": "https://asasthaki.dev/assets/img/logo-mark.svg",
+        "slogan": "The Smart Foundation",
+        "description": "Software engineering studio building web and mobile apps, AI integrations, and enterprise ERP systems.",
+        "email": "hello@asasthaki.dev",
+        "knowsLanguage": ["en", "ar"]
       }
-      #root {
-        min-height: 100vh;
-      }
-      .boot-fallback {
-        position: fixed;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        font: 400 13px/1.6 system-ui, sans-serif;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        color: #4a5a70;
-      }
-    </style>
+    </script>
+
+    <link rel="stylesheet" href="/src/styles/main.css" />
   </head>
+
   <body>
-    <div id="root">
-      <!-- Replaced on hydration; visible only while the bundle loads. -->
-      <div class="boot-fallback">Asas Thaki</div>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+    <!-- ══════════════ Preloader ══════════════ -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <svg class="loader__mark" viewBox="0 0 12279 12447" aria-hidden="true">
+          <path
+            class="loader__base"
+            d="M9208.93 8967.34C7624.9 8837.37 7116.17 7844.91 6235.07 6308.04C6192.65 6234.03 6085.93 6234.02 6043.5 6308.03C5152.22 7862.45 4654.33 8837.32 3069.64 8967.34H1739.83C778.95 8967.34 0 9746.29 0 10707.2C0 11668.1 778.95 12447 1739.83 12447H10538.7C11499.6 12447 12278.6 11668.1 12278.6 10707.2C12278.6 9746.29 11499.6 8967.34 10538.7 8967.34H9208.93Z"
+          />
+          <path
+            class="loader__star"
+            d="M3673.61 2692.27C3559.66 2636.91 3559.91 2465.62 3674.01 2410.57C4062.14 2223.32 4726 1872.53 5093.41 1505.12C5460.82 1137.71 5811.6 473.856 5998.86 85.7193C6053.91 -28.382 6225.2 -28.6312 6280.55 85.3217C6468.71 472.645 6820.73 1134.91 7188.05 1502.23C7555.75 1869.93 8219.02 2222.31 8606.17 2410.31C8719.95 2465.56 8719.95 2636.43 8606.17 2691.68C8219.02 2879.68 7555.75 3232.06 7188.05 3599.76C6820.35 3967.46 6467.97 4630.73 6279.97 5017.88C6224.72 5131.66 6053.85 5131.66 5998.6 5017.88C5810.6 4630.73 5458.22 3967.46 5090.52 3599.76C4723.2 3232.45 4060.93 2880.42 3673.61 2692.27Z"
+          />
+        </svg>
+        <div class="loader__meta">
+          <span class="mono" data-i18n="loader.label">Laying the foundation</span>
+          <span class="mono loader__pct" id="loaderPct">0%</span>
+        </div>
+        <div class="loader__track"><i id="loaderBar"></i></div>
+      </div>
+    </div>
+
+    <!-- ══════════════ Ambient layers ══════════════ -->
+    <div class="aura" aria-hidden="true"></div>
+    <div class="rules" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+    <!-- ══════════════ Header ══════════════ -->
+    <header class="header" id="header">
+      <div class="header__in shell">
+        <a class="brand" href="#top" data-magnetic data-cursor="link" aria-label="Asas Thaki — home">
+          <span class="brand__mark">
+            <svg viewBox="0 0 12279 12447" aria-hidden="true">
+              <path
+                class="brand__base"
+                d="M9208.93 8967.34C7624.9 8837.37 7116.17 7844.91 6235.07 6308.04C6192.65 6234.03 6085.93 6234.02 6043.5 6308.03C5152.22 7862.45 4654.33 8837.32 3069.64 8967.34H1739.83C778.95 8967.34 0 9746.29 0 10707.2C0 11668.1 778.95 12447 1739.83 12447H10538.7C11499.6 12447 12278.6 11668.1 12278.6 10707.2C12278.6 9746.29 11499.6 8967.34 10538.7 8967.34H9208.93Z"
+              />
+              <path
+                class="brand__star"
+                d="M3673.61 2692.27C3559.66 2636.91 3559.91 2465.62 3674.01 2410.57C4062.14 2223.32 4726 1872.53 5093.41 1505.12C5460.82 1137.71 5811.6 473.856 5998.86 85.7193C6053.91 -28.382 6225.2 -28.6312 6280.55 85.3217C6468.71 472.645 6820.73 1134.91 7188.05 1502.23C7555.75 1869.93 8219.02 2222.31 8606.17 2410.31C8719.95 2465.56 8719.95 2636.43 8606.17 2691.68C8219.02 2879.68 7555.75 3232.06 7188.05 3599.76C6820.35 3967.46 6467.97 4630.73 6279.97 5017.88C6224.72 5131.66 6053.85 5131.66 5998.6 5017.88C5810.6 4630.73 5458.22 3967.46 5090.52 3599.76C4723.2 3232.45 4060.93 2880.42 3673.61 2692.27Z"
+              />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <b data-latin>Asas Thaki</b>
+            <i class="mono" data-i18n="footer.tagline">The Smart Foundation</i>
+          </span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a href="#about" class="nav__link" data-cursor="link"><span data-i18n="nav.about">About</span></a>
+          <a href="#capabilities" class="nav__link" data-cursor="link"><span data-i18n="nav.capabilities">Capabilities</span></a>
+          <a href="#stack" class="nav__link" data-cursor="link"><span data-i18n="nav.stack">Stack</span></a>
+          <a href="#work" class="nav__link" data-cursor="link"><span data-i18n="nav.work">Work</span></a>
+          <a href="#contact" class="nav__link" data-cursor="link"><span data-i18n="nav.contact">Contact</span></a>
+          <i class="nav__ink" id="navInk" aria-hidden="true"></i>
+        </nav>
+
+        <div class="header__actions">
+          <button class="lang" id="langToggle" data-cursor="link" data-magnetic aria-label="Switch language">
+            <span class="lang__globe" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18" />
+              </svg>
+            </span>
+            <span class="mono" data-i18n="nav.langLabel">العربية</span>
+          </button>
+
+          <a class="btn btn--primary header__cta" href="#contact" data-magnetic data-cursor="link">
+            <span data-i18n="nav.cta">Start a Project</span>
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2 8h11M9 4l4 4-4 4" />
+            </svg>
+          </a>
+
+          <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu">
+            <i></i><i></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ══════════════ Mobile menu ══════════════ -->
+    <div class="mmenu" id="mobileMenu" hidden>
+      <nav class="mmenu__nav" aria-label="Mobile">
+        <a href="#about" class="mmenu__link"><span class="mono">01</span><em data-i18n="nav.about">About</em></a>
+        <a href="#capabilities" class="mmenu__link"><span class="mono">02</span><em data-i18n="nav.capabilities">Capabilities</em></a>
+        <a href="#stack" class="mmenu__link"><span class="mono">03</span><em data-i18n="nav.stack">Stack</em></a>
+        <a href="#work" class="mmenu__link"><span class="mono">04</span><em data-i18n="nav.work">Work</em></a>
+        <a href="#contact" class="mmenu__link"><span class="mono">05</span><em data-i18n="nav.contact">Contact</em></a>
+      </nav>
+      <div class="mmenu__foot">
+        <a class="btn btn--primary" href="#contact"><span data-i18n="nav.cta">Start a Project</span></a>
+        <a class="mmenu__mail mono" href="mailto:hello@asasthaki.dev">hello@asasthaki.dev</a>
+      </div>
+    </div>
+
+    <main id="main">
+      <span id="top"></span>
+
+      <!-- ══════════════ Hero ══════════════ -->
+      <section class="hero" id="hero" data-section="hero">
+        <canvas class="hero__gl" id="heroGL" aria-hidden="true"></canvas>
+        <div class="hero__veil" aria-hidden="true"></div>
+
+        <div class="hero__in shell">
+          <p class="badge reveal" data-cursor="link">
+            <i class="badge__dot" aria-hidden="true"></i>
+            <span data-i18n="hero.badge">Now accepting new enterprise clients</span>
+          </p>
+
+          <h1 class="hero__title">
+            <span class="line reveal"><span data-i18n="hero.title.1" data-split>Building the</span></span>
+            <span class="line reveal"><span class="text-grad" data-i18n="hero.title.2" data-split>Smart Foundation</span></span>
+            <span class="line reveal"><span data-i18n="hero.title.3" data-split>of tomorrow's tech.</span></span>
+          </h1>
+
+          <p class="hero__desc reveal" data-i18n="hero.desc">
+            We are an elite software engineering agency. From high-performance web apps to massive ERP systems and
+            AI tools, we engineer solutions that scale.
+          </p>
+
+          <div class="hero__cta reveal">
+            <a class="btn btn--primary btn--lg" href="#work" data-magnetic data-cursor="link">
+              <span data-i18n="hero.cta1">View Our Work</span>
+              <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" />
+              </svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#stack" data-magnetic data-cursor="link">
+              <span data-i18n="hero.cta2">Explore the Stack</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__foot shell">
+          <a class="scrollcue" href="#about" data-cursor="link" aria-label="Scroll to next section">
+            <span class="scrollcue__rail"><i></i></span>
+            <span class="mono" data-i18n="hero.scroll">Scroll</span>
+          </a>
+          <p class="hero__hint mono" data-i18n="hero.hint">Move your cursor — the foundation responds</p>
+        </div>
+      </section>
+
+      <!-- ══════════════ Ticker ══════════════ -->
+      <div class="ticker" id="ticker" aria-hidden="true">
+        <div class="ticker__row" id="tickerRow"></div>
+      </div>
+
+      <!-- ══════════════ About ══════════════ -->
+      <section class="section about" id="about" data-section="about">
+        <div class="shell">
+          <div class="about__grid">
+            <div class="about__head">
+              <p class="eyebrow mono reveal"><i></i><span data-i18n="about.eyebrow">Who We Are</span></p>
+              <h2 class="h2 reveal" data-i18n="about.title">
+                Builders, problem solvers, architects of the digital age.
+              </h2>
+            </div>
+
+            <div class="about__body">
+              <p class="lead reveal" data-i18n="about.desc">
+                Asas Thaki translates to 'The Smart Foundation' — which is exactly what we provide for modern
+                businesses. We are builders, problem solvers, and architects of the digital age.
+              </p>
+
+              <div class="mission reveal" data-tilt data-spotlight>
+                <span class="mission__label mono" data-i18n="about.missionLabel">Our Mission</span>
+                <p class="mission__text" data-i18n="about.mission">
+                  To deliver zero-BS, high-performance software solutions that actually solve real business problems
+                  without the bloat.
+                </p>
+                <svg class="mission__mark" viewBox="0 0 12279 12447" aria-hidden="true">
+                  <path
+                    d="M3673.61 2692.27C3559.66 2636.91 3559.91 2465.62 3674.01 2410.57C4062.14 2223.32 4726 1872.53 5093.41 1505.12C5460.82 1137.71 5811.6 473.856 5998.86 85.7193C6053.91 -28.382 6225.2 -28.6312 6280.55 85.3217C6468.71 472.645 6820.73 1134.91 7188.05 1502.23C7555.75 1869.93 8219.02 2222.31 8606.17 2410.31C8719.95 2465.56 8719.95 2636.43 8606.17 2691.68C8219.02 2879.68 7555.75 3232.06 7188.05 3599.76C6820.35 3967.46 6467.97 4630.73 6279.97 5017.88C6224.72 5131.66 6053.85 5131.66 5998.6 5017.88C5810.6 4630.73 5458.22 3967.46 5090.52 3599.76C4723.2 3232.45 4060.93 2880.42 3673.61 2692.27Z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <ul class="stats" id="stats">
+            <li class="stat reveal">
+              <b class="stat__num" data-count="40" data-suffix="+">40+</b>
+              <span class="stat__label" data-i18n="about.stat1">Systems shipped to production</span>
+            </li>
+            <li class="stat reveal">
+              <b class="stat__num" data-count="99.9" data-decimals="1" data-suffix="%">99.9%</b>
+              <span class="stat__label" data-i18n="about.stat2">Average uptime across deployments</span>
+            </li>
+            <li class="stat reveal">
+              <b class="stat__num" data-count="1" data-suffix="d">1d</b>
+              <span class="stat__label" data-i18n="about.stat3">Client response time, business days</span>
+            </li>
+            <li class="stat reveal">
+              <b class="stat__num" data-count="100" data-suffix="%">100%</b>
+              <span class="stat__label" data-i18n="about.stat4">Engineering, design &amp; delivery in-house</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ══════════════ Capabilities ══════════════ -->
+      <section class="section caps" id="capabilities" data-section="capabilities">
+        <div class="shell">
+          <div class="sect-head">
+            <p class="eyebrow mono reveal"><i></i><span data-i18n="cap.eyebrow">Core Capabilities</span></p>
+            <h2 class="h2 reveal" data-i18n="cap.title">What we engineer.</h2>
+            <p class="sect-desc reveal" data-i18n="cap.desc">
+              Three disciplines at the core, backed by the infrastructure work that keeps them running in production.
+            </p>
+          </div>
+          <div class="caps__grid" id="capsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ══════════════ Lab (interactive 3D) ══════════════ -->
+      <section class="section lab" id="lab" data-section="lab">
+        <div class="shell">
+          <div class="sect-head">
+            <p class="eyebrow mono reveal"><i></i><span data-i18n="lab.eyebrow">Interactive</span></p>
+            <h2 class="h2 reveal" data-i18n="lab.title">Take the system apart.</h2>
+            <p class="sect-desc reveal" data-i18n="lab.desc">
+              Every object here is one of the disciplines above, rebuilt as a cloud of points. Drag to turn it
+              over, push the field around with your cursor, and pick another to watch it reassemble.
+            </p>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__stage reveal">
+              <canvas id="labGL" aria-hidden="true"></canvas>
+              <span class="lab__hint mono" data-i18n="lab.hint">Drag to rotate</span>
+              <span class="lab__readout mono" id="labReadout"></span>
+              <p class="lab__fallback" data-i18n="lab.fallback">
+                Your browser doesn’t support WebGL, so the 3D view is unavailable.
+              </p>
+            </div>
+
+            <div class="lab__side reveal">
+              <ul class="lab__picker" id="labPicker"></ul>
+              <p class="lab__desc" id="labDesc"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ Process ══════════════ -->
+      <section class="section process" id="process" data-section="process">
+        <div class="shell">
+          <div class="sect-head">
+            <p class="eyebrow mono reveal"><i></i><span data-i18n="process.eyebrow">How We Work</span></p>
+            <h2 class="h2 reveal" data-i18n="process.title">Four phases. No surprises.</h2>
+            <p class="sect-desc reveal" data-i18n="process.desc">
+              A predictable delivery rhythm — you always know what is being built, why, and when it ships.
+            </p>
+          </div>
+          <ol class="steps" id="steps">
+            <i class="steps__rail" aria-hidden="true"><b id="stepsFill"></b></i>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ══════════════ Stack ══════════════ -->
+      <section class="section stack" id="stack" data-section="stack">
+        <div class="shell">
+          <div class="sect-head">
+            <p class="eyebrow mono reveal"><i></i><span data-i18n="stack.eyebrow">The Architecture</span></p>
+            <h2 class="h2 reveal" data-i18n="stack.title">We build on modern ground.</h2>
+            <p class="sect-desc reveal" data-i18n="stack.desc">
+              We don't use legacy junk. We build on the most modern, scalable, and secure technologies available today.
+            </p>
+          </div>
+          <div class="stack__grid" id="stackGrid"></div>
+        </div>
+      </section>
+
+      <!-- ══════════════ Work ══════════════ -->
+      <section class="section work" id="work" data-section="work">
+        <div class="shell">
+          <div class="sect-head">
+            <p class="eyebrow mono reveal"><i></i><span data-i18n="work.eyebrow">Featured Builds</span></p>
+            <h2 class="h2 reveal" data-i18n="work.title">Intelligent systems we have architected.</h2>
+            <p class="sect-desc reveal" data-i18n="work.desc">
+              A look at the platforms and products behind our clients’ operations.
+            </p>
+          </div>
+          <ul class="worklist" id="workList"></ul>
+        </div>
+        <div class="workpeek" id="workPeek" aria-hidden="true"></div>
+      </section>
+
+      <!-- ══════════════ Contact ══════════════ -->
+      <section class="section contact" id="contact" data-section="contact">
+        <div class="shell">
+          <div class="contact__grid">
+            <div class="contact__aside">
+              <p class="eyebrow mono reveal"><i></i><span data-i18n="contact.eyebrow">Let's Build</span></p>
+              <h2 class="h2 reveal" data-i18n="contact.title">Ready to scale? Let’s talk architecture.</h2>
+              <p class="sect-desc reveal" data-i18n="contact.desc">
+                Drop us a line and tell us what you are building. We reply within one business day.
+              </p>
+
+              <dl class="contact__meta reveal">
+                <div>
+                  <dt class="mono" data-i18n="contact.emailLabel">Email us</dt>
+                  <dd>
+                    <a class="mailto" href="mailto:hello@asasthaki.dev" data-cursor="link" data-magnetic>
+                      <span>hello@asasthaki.dev</span>
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="mono" data-i18n="contact.responseLabel">Response time</dt>
+                  <dd data-i18n="contact.response">Within 1 business day</dd>
+                </div>
+                <div>
+                  <dt class="mono" data-i18n="contact.basedLabel">Working</dt>
+                  <dd data-i18n="contact.based">Remote-first — worldwide</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!--
+              Netlify Forms: the platform detects this form in the deployed HTML
+              at build time. Submissions land in the Netlify dashboard and can
+              notify any address. The JS posts it over fetch (see form.js), so
+              `form-name` has to travel in the body — hence the hidden input.
+            -->
+            <form
+              class="form reveal"
+              id="contactForm"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              novalidate
+              data-spotlight
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <p hidden aria-hidden="true">
+                <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+              </p>
+
+              <div class="field">
+                <input type="text" id="fName" name="name" required placeholder=" " autocomplete="name" data-cursor="text" />
+                <label for="fName" data-i18n="contact.name">Name</label>
+                <p class="field__err" id="errName" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <input type="email" id="fEmail" name="email" required placeholder=" " autocomplete="email" data-cursor="text" />
+                <label for="fEmail" data-i18n="contact.email">Email</label>
+                <p class="field__err" id="errEmail" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <input type="text" id="fCompany" name="company" placeholder=" " autocomplete="organization" data-cursor="text" />
+                <label for="fCompany" data-i18n="contact.company">Company (optional)</label>
+              </div>
+
+              <div class="field field--area">
+                <textarea id="fMessage" name="message" rows="4" required placeholder=" " data-cursor="text"></textarea>
+                <label for="fMessage" data-i18n="contact.message">Message</label>
+                <p class="field__err" id="errMessage" role="alert"></p>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--lg form__submit" data-magnetic data-cursor="link">
+                <span data-i18n="contact.submit">Send Message</span>
+                <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M2 8h11M9 4l4 4-4 4" />
+                </svg>
+              </button>
+
+              <p class="form__ok" id="formOk" role="status" data-i18n="contact.success">
+                Message received. We will be in touch within one business day.
+              </p>
+
+              <p class="form__err" id="formErr" role="alert">
+                <span data-i18n="contact.errSend">That didn’t send. Please email us directly:</span>
+                <a href="mailto:hello@asasthaki.dev">hello@asasthaki.dev</a>
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════════ Footer ══════════════ -->
+    <footer class="footer">
+      <div class="shell">
+        <div class="footer__word" id="footerWord" aria-hidden="true">
+          <span data-latin>ASAS THAKI</span>
+        </div>
+        <div class="footer__bar">
+          <p class="mono footer__copy" id="footerCopy">© 2026 Asas Thaki Software Solutions.</p>
+          <nav class="footer__links" aria-label="Footer">
+            <a href="#about" data-cursor="link"><span data-i18n="nav.about">About</span></a>
+            <a href="#work" data-cursor="link"><span data-i18n="nav.work">Work</span></a>
+            <a href="mailto:hello@asasthaki.dev" data-cursor="link">hello@asasthaki.dev</a>
+          </nav>
+          <button class="totop mono" id="toTop" data-cursor="link" data-magnetic>
+            <span data-i18n="footer.top">Back to top</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M8 13V3M4 7l4-4 4 4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ══════════════ Custom cursor ══════════════ -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <canvas class="cursor__trail" id="cursorTrail"></canvas>
+      <div class="cursor__ring" id="cursorRing">
+        <span class="cursor__label mono" id="cursorLabel"></span>
+      </div>
+      <div class="cursor__dot" id="cursorDot"></div>
     </div>
 
     <noscript>
-      <div
-        style="
-          max-width: 42rem;
-          margin: 18vh auto;
-          padding: 0 1.5rem;
-          color: #eaf4ff;
-          font: 400 16px/1.7 system-ui, sans-serif;
-        "
-      >
-        <h1 style="font-size: 2rem; font-weight: 500; letter-spacing: -0.02em">
-          Asas Thaki — The Intelligent Foundation
-        </h1>
-        <p style="color: #8ea3bd">
-          Asas Thaki is a software solutions company engineering cloud platforms,
-          custom software and intelligent systems. This site uses JavaScript for its
-          interactive experience — please enable it, or contact us directly at
-          <a href="mailto:hello@asasthaki.dev" style="color: #4de8ff"
-            >hello@asasthaki.dev</a
-          >.
-        </p>
-      </div>
+      <style>
+        .loader, .cursor, .hero__gl { display: none !important; }
+        .reveal { opacity: 1 !important; transform: none !important; }
+      </style>
     </noscript>
 
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>

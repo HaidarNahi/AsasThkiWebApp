@@ -5,12 +5,6 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Single-page app: every path resolves to the shell.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
 # Canonical host — keep one indexable origin.
 [[redirects]]
   from = "https://www.asasthaki.dev/*"
@@ -18,5 +12,13 @@
   status = 301
   force = true
 
-# Header rules live in public/_headers so they apply on any Netlify-compatible
-# host (including Cloudflare Pages) without duplicating them here.
+# Deliberately NO catch-all `/* -> /index.html 200` rule.
+#
+# This is a single page with hash links, not a client-routed SPA, and Vite is
+# configured with `base: './'` so built assets are referenced relatively. A
+# catch-all would serve the shell at, say, /pricing, where `./assets/…` then
+# resolves to /pricing/assets/… and every asset 404s. Unknown paths should just
+# 404 — which is also the honest answer for a one-page site.
+
+# Header rules live in public/_headers so they travel with the build output and
+# work on any Netlify-compatible host without being duplicated here.

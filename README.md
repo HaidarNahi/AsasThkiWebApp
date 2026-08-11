@@ -1,158 +1,135 @@
-# Asas Thaki — asasthaki.dev
+# Asas Thaki — أساس ذكي
 
-An immersive, WebGL-driven marketing site for Asas Thaki, built from scratch.
+The website for Asas Thaki ("The Smart Foundation") — a bilingual (EN / AR), heavily
+pointer-reactive marketing site built with [Vite](https://vitejs.dev) and no runtime
+dependencies. Everything ships as static files.
 
-The experience is structured as a cinematic descent: a real-time intro
-sequence, then five acts, with a single procedurally-grown crystalline
-monolith held in frame throughout. Scroll drives one clock — a smoothed scroll
-value feeds the DOM animations, the camera spline and the shader uniforms
-together, so the 3D layer and the page never drift apart.
-
-```
+```bash
 npm install
-npm run dev          # http://localhost:5173
-npm run build        # → dist/
-npm run preview      # serve the build locally
+npm run dev       # http://localhost:5173
+npm run build     # → dist/
+npm run preview   # sanity-check the built output
 ```
+
+Production bundle: **~24 kB JS + ~9 kB CSS gzipped**, plus self-hosted fonts.
 
 ---
 
-## What's here
+## What's in it
 
-| Path | What it is |
+**Interaction is the design.** Every effect reads from one shared pointer state and runs
+inside one `requestAnimationFrame` loop, so adding effects doesn't multiply the cost.
+
+| Piece | Where |
 | --- | --- |
-| `src/gl/` | The WebGL layer — scene, camera rig, monolith, environment, post chain |
-| `src/gl/lattice.ts` | Procedural lattice growth (the branching structure inside the monolith) |
-| `src/gl/shaders/` | GLSL, as typed template strings |
-| `src/sections/` | One module per act |
-| `src/components/` | Intro sequence, nav, chrome, type primitives, logo |
-| `src/lib/brand.ts` | **Palette and identity — the rebrand entry point** |
-| `src/data/content.ts` | **All copy** |
-| `src/styles/tokens.css` | CSS custom properties mirroring `brand.ts` |
-| `scripts/` | Asset generation and the browser-driven checks |
-| `deploy/` | Server config samples |
+| Custom cursor — trailing ring with velocity stretch, contextual states (`link` / `text` / `view` + label), particle lattice trail, click ripple | `src/js/modules/cursor.js` |
+| Magnetic buttons, logo and links | `src/js/modules/magnetic.js` |
+| 3D card tilt + pointer-tracked spotlight | `src/js/modules/tilt.js` |
+| WebGL hero — a dot lattice that ripples out from the cursor, one draw call | `src/js/modules/hero-gl.js` |
+| WebGL lab — six draggable point-cloud objects that morph into each other | `src/js/modules/lab-gl.js` |
+| Work rows with a preview card that rides the cursor | `src/js/modules/work.js` |
+| Footer wordmark whose letters lift toward the pointer | `src/js/modules/footer-word.js` |
+| Scroll reveals, progress bar, process rail, counters, scroll-reactive marquee | `src/js/modules/scroll.js` |
+| Header auto-hide, sliding nav "ink", mobile menu | `src/js/modules/nav.js` |
+| EN ⇄ AR with full RTL | `src/js/modules/i18n.js` |
 
-### Scripts
+### The lab
 
-| Command | Does |
-| --- | --- |
-| `npm run dev` | Dev server |
-| `npm run build` | Production build to `dist/` |
-| `npm run build:deploy` | Build, then pre-compress with gzip + brotli |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run check` | Typecheck + build |
-| `npm run assets` | Regenerate favicon rasters and the OG card |
-| `npm run shots` | Screenshot every act at desktop + mobile into `shots/` |
-| `node scripts/check-a11y.mjs` | Reduced-motion, no-WebGL, keyboard and semantics checks |
+The **Take the system apart** section renders six objects — a code window, a
+neural network, stacked ERP modules, a cloud mesh, a database stack, and a
+shield — one per capability, so the 3D is an index of the work rather than
+decoration.
 
-`shots` and `check-a11y` need a server running (`npm run preview`) and drive a
-headless Chromium. Point them at another origin with an argument, and override
-the browser binary with `CHROMIUM_PATH`.
+Each is sampled into exactly the same number of points
+([`src/js/data/shapes.js`](src/js/data/shapes.js)), which is what makes
+switching between them a lerp of two attribute buffers rather than a geometry
+swap: the object dissolves and reassembles into the next one. Shapes are
+declared as weighted emitters (`seg`, `poly`, `ring`, `arc`, `blob`) and the
+sampler spreads the point budget across them, so adding a seventh object is a
+short function, not a mesh file.
 
----
+Rotation and projection happen in the vertex shader — no matrices on the CPU.
+Drag orbits with inertia, hovering pushes points away in screen space, and the
+whole thing is one `POINTS` draw call.
 
-## Rebranding
+**All of it degrades.** On coarse pointers the custom cursor, tilt, magnetism and hover
+previews are never registered (not just hidden). `prefers-reduced-motion` drops the
+preloader animation, the cursor trail, tilt and magnetism, and freezes the hero to a
+single static frame, the lab to a still object with instant switching. Without WebGL the
+hero falls back to its CSS gradient and the lab shows a written notice; without JS the
+content is still in the HTML.
 
-Two files, and everything follows.
+## Content and translations
 
-1. **`src/lib/brand.ts`** — name, tagline, domain, email, and the palette.
-   The `glColors` block at the bottom is the same palette as 0–1 triplets for
-   the shaders; keep it in step with the hex values above it.
-2. **`src/styles/tokens.css`** — the CSS mirror of the same palette.
+**All copy lives in [`src/js/data/content.js`](src/js/data/content.js)** — the `strings`
+dictionary plus the `capabilities`, `process`, `stack` and `work` lists, each with `en`
+and `ar` fields. Nothing user-facing is hard-coded anywhere else.
 
-Then regenerate the raster assets so the favicon and OG card match:
+- Static markup translates via `data-i18n="key"` attributes in `index.html`.
+- The list sections are generated in `src/js/modules/render.js` with the same
+  `data-i18n` hooks, so both paths translate through one `t(key)` lookup.
+- Language is chosen from `?lang=ar`, then `localStorage`, then the browser preference.
 
-```
-npm run assets
-```
+Two notes on Arabic specifically:
 
-### The logo
+- The headline and footer wordmark are split for staggered animation. Arabic letters
+  join, so splitting per character would shatter the words — `splitChars()` detects
+  cursive scripts and switches to **per-word** units instead.
+- Layout uses CSS logical properties throughout. `transform-origin` has no logical
+  keywords, so the handful of directional origins are mirrored explicitly under
+  `[dir='rtl']` at the bottom of `src/styles/sections.css`.
 
-`src/components/Logo.tsx` currently renders a **designed placeholder** — a
-hexagonal crystal whose inner facets read as an "A", drawn from the palette
-tokens so it recolours automatically.
+## Verify before publishing
 
-The brand logo referenced in the original brief never reached this repository,
-so nothing here is derived from it. To drop the real one in:
-
-1. Save it as `public/logo.svg` (wordmark) and `public/logo-mark.svg` (square).
-2. Set `USE_FILE = true` at the top of `Logo.tsx`.
-3. Replace `public/favicon.svg`, and update the SVG inside
-   `scripts/gen-assets.mjs` so the generated PNGs match, then `npm run assets`.
-
-Every surface — nav, intro, footer, favicon, OG card — renders through that one
-component, so there is nowhere else to change.
-
----
-
-## How it works
-
-**One clock.** `src/lib/scroll.ts` runs Lenis off GSAP's ticker and publishes a
-single `{ scroll, progress, velocity, direction }`. `src/lib/stage.ts` is a
-plain mutable store the render loop samples every frame — deliberately not
-React state, so pointer and scroll updates never trigger a re-render.
-
-**The monolith** (`src/gl/Monolith.tsx`) is a lathed hexagonal crystal drawn in
-two passes — back faces then front — so it reads as a volume of glass rather
-than a hollow shell. Dispersion comes from sampling the environment cube along
-three slightly different refraction vectors and taking one channel from each.
-
-**The lattice** inside it is genuinely grown, not modelled: `lattice.ts` runs a
-symmetry-biased random walk from a seed, rejecting candidates that leave the
-containing ellipsoid or crowd an existing node. It is seeded deterministically,
-so the silhouette is art-directable and identical on every load. Each instance
-carries its growth depth, which drives both the reveal cascade and the pulses
-that travel through the traces.
-
-**Lighting** is a procedural cubemap (`useProceduralEnv.ts`) — a graded dome
-plus four emissive panels arranged like a studio setup, baked once. No HDRI is
-fetched or shipped.
-
-**The camera** rides a Catmull-Rom spline. Crucially it is sampled against
-*measured section positions*, not raw document progress — the pinned
-capabilities rail is worth several screens, so uniform progress would put the
-camera on station long before or after the viewer arrived. Horizontal framing
-uses `setViewOffset` rather than panning the look-at target, because a view
-offset moves the image by an exact fraction of the viewport at every station,
-which is what makes the copy column safe to design against.
-
-**Sound** is synthesised at runtime (`src/lib/audio.ts`) — a detuned drone
-through a filter that opens as you descend, plus FM bell tones on act
-boundaries. No audio files. It is armed by the Enter button, which is a real
-user gesture, satisfying autoplay policy.
-
----
-
-## Performance and fallbacks
-
-- The entire WebGL layer is a lazy chunk. Initial load is ~135 kB gzip
-  (HTML + CSS + React + GSAP/Lenis + app); three.js and the post chain arrive
-  only after the device has been graded as capable.
-- `src/lib/perf.ts` grades the device once at boot and scales pixel ratio,
-  lattice density, orbiting shards, mote count and post-processing off the
-  result. A watchdog drops the post chain if frame cost stays high.
-- **No WebGL** → the canvas never mounts and a CSS backdrop takes over. All
-  content and the contact route stay fully functional.
-- **`prefers-reduced-motion`** → smooth scroll off, custom cursor off, ambient
-  loops off, camera parallax off. The scene still renders; reveals resolve
-  immediately rather than animating.
-- **No JavaScript** → `index.html` carries a `<noscript>` block with the
-  positioning statement and a direct mailto.
-
-Verify all three with `node scripts/check-a11y.mjs`.
-
----
+The **Work** entries are seeded from two real featured builds (Enterprise ERP System,
+AI Support Agent) plus two drawn from this repo's earlier content file. The **stats**
+(40+ systems, 99.9% uptime, 100% in-house) came from the same place. Check both against
+reality before this goes live — they're claims, and they're in
+`src/js/data/content.js` under `work` and the `[data-count]` attributes in `index.html`.
 
 ## Contact form
 
-The form posts to `VITE_CONTACT_ENDPOINT` (see `.env.example`). Works with any
-service that takes a multipart POST and returns JSON — Formspree, Basin,
-Web3Forms, or your own route.
+Submissions go to **Netlify Forms** — no third-party service and no backend of our own.
+The form carries `data-netlify="true"` plus a hidden `form-name` input, and `form.js`
+POSTs it url-encoded to the site's own origin, which is how Netlify captures a
+submission sent over `fetch` instead of a native form navigation. A honeypot field
+(`bot-field`) catches the simplest bots.
 
-**With no endpoint configured it falls back to a pre-filled mailto**, so the
-site is functional the moment it is uploaded and never silently drops an
-enquiry. If you point it at an external origin, add that origin to `connect-src`
-in the CSP — it appears in `public/_headers`, `vercel.json`,
-`public/.htaccess` and `deploy/nginx.conf.example`.
+**This needs one step in the Netlify UI:** open the deployed site, submit the form once,
+then go to *Site configuration → Forms* and add a notification so submissions reach an
+inbox. They're stored in the dashboard either way. The free tier allows 100 submissions
+per month.
 
-Deployment is covered in [DEPLOY.md](./DEPLOY.md).
+Delivery order, first configured route wins:
+
+1. `data-endpoint="https://…"` on the form — POSTs JSON (`name`, `email`, `company`,
+   `message`) to your own handler.
+2. `data-netlify="true"` — Netlify Forms, as above.
+
+If delivery fails the form shows an error with a mailto link. It deliberately does **not**
+show the success state for a message nobody received.
+
+## Structure
+
+```
+index.html                 markup + SEO/OG metadata + JSON-LD
+src/styles/
+  tokens.css               colours, type scale, fonts, motion, pointer channel
+  base.css                 reset, utilities, ambient layers
+  components.css           cursor, buttons, reveals, form controls
+  sections.css             per-section styles + RTL corrections
+  responsive.css           breakpoints, coarse-pointer and print rules
+src/js/
+  lib/       utils · raf (one shared loop) · pointer (one shared listener)
+  modules/   one file per behaviour
+  data/      content.js — all copy, EN + AR
+             shapes.js  — point-cloud geometry for the lab
+public/      fonts, favicons, og-image, robots, sitemap, manifest
+```
+
+## Deploying
+
+`dist/` is fully static.
+
+- **Netlify / Vercel / Cloudflare Pages** — build `npm run build`, publish `dist`.
+- **Traditional host** — upload the *contents* of `dist/` into the web root.
