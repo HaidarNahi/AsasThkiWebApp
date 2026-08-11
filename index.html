@@ -386,9 +386,13 @@
 
             <!--
               Netlify Forms: the platform detects this form in the deployed HTML
-              at build time. Submissions land in the Netlify dashboard and can
+              at deploy time. Submissions land in the Netlify dashboard and can
               notify any address. The JS posts it over fetch (see form.js), so
               `form-name` has to travel in the body — hence the hidden input.
+
+              Netlify CONSUMES and strips `data-netlify` and `netlify-honeypot`
+              from the served HTML once it has registered the form, so runtime
+              code cannot detect them. `data-delivery` is ours and survives.
             -->
             <form
               class="form reveal"
@@ -397,6 +401,7 @@
               method="POST"
               data-netlify="true"
               netlify-honeypot="bot-field"
+              data-delivery="netlify"
               novalidate
               data-spotlight
             >

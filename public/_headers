@@ -30,6 +30,10 @@
   # Everything the page needs is self-hosted, so this stays tight.
   # 'unsafe-inline' for styles covers the noscript <style> block and the inline
   # `style="--d:…"` stagger attributes emitted by render.js.
+  # The domain is proxied through Cloudflare, which injects its analytics
+  # beacon; without these two allowances it is blocked and logs a CSP error on
+  # every page load. To keep the policy tighter instead, turn off Web Analytics
+  # (or its automatic injection) in the Cloudflare dashboard and drop them.
   # If you point the contact form at an external endpoint via data-endpoint,
   # add that origin to connect-src or the POST will be blocked.
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

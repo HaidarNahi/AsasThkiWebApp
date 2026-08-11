@@ -4,10 +4,10 @@
  * Validates inline, then delivers through the first route that is configured:
  *
  *   1. `data-endpoint="…"` on the <form> — POSTs JSON to your own handler.
- *   2. `data-netlify="true"` — POSTs url-encoded back to the site's own origin,
- *      which is how Netlify Forms captures a submission sent over fetch rather
- *      than a native form navigation. `form-name` must be in the body, so it
- *      lives as a hidden input in the markup.
+ *   2. `data-delivery="netlify"` — POSTs url-encoded back to the site's own
+ *      origin, which is how Netlify Forms captures a submission sent over fetch
+ *      rather than a native form navigation. `form-name` must be in the body,
+ *      so it lives as a hidden input in the markup.
  *
  * If delivery fails the form says so and offers a mailto link, rather than
  * silently showing a success state for a message nobody received.
@@ -92,7 +92,14 @@ export function initForm(i18n) {
       return;
     }
 
-    if (form.hasAttribute('data-netlify')) {
+    // NOT `data-netlify`: Netlify consumes that attribute at deploy time and
+    // strips it from the served HTML, so checking for it works locally and
+    // silently fails in production. `data-delivery` is ours; the hidden
+    // form-name input is the other thing Netlify reliably leaves in place.
+    if (
+      form.dataset.delivery === 'netlify' ||
+      form.querySelector('input[name="form-name"]')
+    ) {
       // Same-origin POST — stays within `connect-src 'self'` in the CSP.
       const res = await fetch(form.getAttribute('action') || '/', {
         method: 'POST',
