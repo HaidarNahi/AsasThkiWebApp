@@ -1,5 +1,5 @@
 https://www.asasthaki.dev/*      https://asasthaki.dev/:splat   301!
 https://asasthaki.netlify.app/*  https://asasthaki.dev/:splat   301!
 # Never redirect /?lang=ar to /. Netlify keeps the query string, so it would loop. The canonical tag handles it.
-/  lang=en  /en/  301
+/  lang=en  /en/  301!
 /en/*  /en/404/index.html  404
