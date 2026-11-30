@@ -1,0 +1,42 @@
+---
+import { dict, href, type Locale } from '../i18n';
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { locale: Locale; hidePlace?: boolean }
+const { locale, hidePlace = false } = Astro.props;
+const t = dict(locale);
+const year = new Date().getFullYear();
+const mail = `<!--email_off--><a href="mailto:${site.email}" dir="ltr">${site.email}</a><!--/email_off-->`;
+---
+<footer class="foot" id="contact">
+  <svg class="foot__rise" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <path d="M0 150V146H370C520 136 560 60 594 5C597 0 603 0 606 5C640 60 680 136 830 146H1200V150Z" />
+  </svg>
+  <div class="foot__body"><div class="shell foot__in">
+    <p class="foot__line" role="heading" aria-level="2">{t.footerLine}</p>
+    <div class="actions">
+      <a class="btn" href={site.whatsapp} rel="noopener"><Icon name="whatsapp-logo" />{t.contact.whatsapp}</a>
+      <a class="btn btn--quiet" href={`mailto:${site.email}`}><Icon name="envelope-simple" />{t.contact.tell}</a>
+    </div>
+    <dl class="details">
+      <div><dt>{t.contact.phone}</dt><dd><a href={site.phone.href} dir="ltr">{site.phone.display}</a></dd></div>
+      <div><dt>{t.contact.email}</dt><dd set:html={mail} /></div>
+      <div><dt>{t.contact.instagram}</dt><dd><a href={site.instagram.href} rel="noopener" dir="ltr">{site.instagram.handle}</a></dd></div>
+    </dl>
+    <p class="small legal">© {year} <a href={href(locale, '/')}>{t.siteName}</a>{!hidePlace && <span>{t.contact.place}</span>}</p>
+  </div></div>
+</footer>
+<style>
+  .foot { --text: var(--foot-text); --link: var(--foot-text); --edge: var(--foot-text); --accent: var(--foot-accent); --on-accent: var(--foot-on-accent); --focus: var(--foot-text); color: var(--foot-text); }
+  .foot__rise { inline-size: 100%; block-size: auto; min-block-size: 4.5rem; fill: var(--foot-bg); margin-block: clamp(2rem, calc(var(--m) * 1.5), 5rem) -1px; }
+  .foot__body { background: var(--foot-bg); }
+  .foot__in { display: grid; gap: calc(var(--m) * 1.25); padding-block: clamp(2rem, calc(var(--m) * 1.5), 5rem) clamp(2rem, calc(var(--m) * 1.5), 4rem); }
+  .foot__line { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4.6vw, 5rem); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+  .foot__line:lang(ar) { line-height: 1.42; letter-spacing: 0; }
+  .details { display: flex; flex-wrap: wrap; gap: 1.25rem calc(var(--m) * 1.5); }
+  dt { font-size: .9375rem; }
+  dd { font-weight: 600; }
+  dd :global(a), .legal a { color: inherit; }
+  .details dd :global(a) { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+  .legal { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; border-block-start: 1px solid currentColor; padding-block-start: 1rem; }
+</style>

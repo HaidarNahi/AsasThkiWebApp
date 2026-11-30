@@ -1,0 +1,39 @@
+---
+import { dict, type Locale } from '../i18n';
+import Icon from './Icon.astro';
+interface Props { locale: Locale }
+const t = dict(Astro.props.locale), s = t.settings;
+const toggles = [['contrast', s.contrast], ['motion', s.motion], ['links', s.links], ['spacing', s.spacing], ['font', s.font]] as const;
+---
+<dialog class="settings" id="settings" aria-labelledby="settings-title" data-reset-done={s.resetDone}>
+  <div class="settings__head">
+    <h2 id="settings-title">{s.title}</h2>
+    <button class="close" type="button" data-settings-close><Icon name="x" /><span class="sr">{t.close}</span></button>
+  </div>
+  <fieldset>
+    <legend>{s.size}</legend>
+    <div class="sizes">
+      {[100, 112, 125, 150].map((n) => <label><input type="radio" name="text" value={n} checked={n === 100} /><span dir="ltr">{n}%</span></label>)}
+    </div>
+  </fieldset>
+  <ul class="toggles">
+    {toggles.map(([id, label]) => <li><label><input type="checkbox" name={id} /><span>{label}</span></label></li>)}
+  </ul>
+  <button class="btn btn--quiet" type="button" data-settings-reset>{s.reset}</button>
+  <p class="small muted">{s.saved}</p>
+  <p class="sr" role="status" data-settings-status></p>
+</dialog>
+<style>
+  .settings { inline-size: min(28rem, calc(100vw - 2rem)); max-block-size: calc(100dvh - 2rem); overflow: auto; padding: 1.5rem; border: 2px solid var(--edge); border-radius: 4px; background: var(--raised); color: var(--text); }
+  .settings[open] { display: grid; gap: 1.25rem; }
+  .settings::backdrop { background: rgb(5 10 28 / .6); }
+  .settings__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .settings h2 { font-size: 1.375rem; }
+  .close { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 0; background: none; cursor: pointer; }
+  legend { font-weight: 600; margin-block-end: .5rem; padding: 0; }
+  .sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: .5rem; }
+  .sizes label { display: flex; align-items: center; justify-content: center; gap: .5rem; min-block-size: 2.75rem; border: 1px solid var(--edge); border-radius: 4px; cursor: pointer; }
+  .sizes label:has(:checked) { outline: 2px solid var(--accent); }
+  .toggles label { display: flex; align-items: center; gap: .75rem; min-block-size: 2.75rem; line-height: 1.5; padding-block: .25rem; cursor: pointer; }
+  input { inline-size: 1.25rem; block-size: 1.25rem; flex: none; margin: 0; accent-color: var(--accent); }
+</style>

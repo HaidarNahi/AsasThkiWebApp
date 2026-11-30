@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import NarjesShots from '../components/NarjesShots.astro';
+import mark from '../assets/brand/narjes-mark.svg?raw';
+import { dict, href, monthYear, type Locale } from '../i18n';
+import { facts } from '../config/facts';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = dict(locale), n = t.narjes;
+---
+<Base {locale} path="/work/narjes/" title={n.metaTitle} description={n.description}>
+  <article class="world-narjes case">
+    <div class="shell open">
+      <nav aria-label={t.breadcrumb} class="small crumbs">
+        <ol>
+          <li><a href={href(locale, '/')}>{t.home}</a></li>
+          <li><a href={href(locale, '/work/')}>{t.work}</a></li>
+          <li><span aria-current="page">{n.name}</span></li>
+        </ol>
+      </nav>
+      <span class="logo" aria-hidden="true" set:html={mark} />
+      <h1>{n.title}</h1>
+      <p class="lead">{n.lead}</p>
+      <div class="actions">
+        <a class="btn" href={facts.narjes.store} rel="noopener">{n.open}<Icon name="arrow-up-left" /><span class="sr">({t.newSite})</span></a>
+      </div>
+    </div>
+    <div class="shell media"><NarjesShots {locale} eager /></div>
+    <dl class="shell facts">
+      <div><dt>{n.facts.status}</dt><dd>{n.facts.statusValue}</dd></div>
+      <div><dt>{n.facts.system}</dt><dd>{monthYear(locale, facts.narjes.productionSince)}</dd></div>
+      <div><dt>{n.facts.store}</dt><dd>{monthYear(locale, facts.narjes.storefrontSince)}</dd></div>
+      <div><dt>{n.facts.built}</dt><dd><span lang="en" dir="ltr">ERPNext</span></dd></div>
+    </dl>
+  </article>
+  <section class="section shell problem">
+    <h2>{n.problemTitle}</h2>
+    <div>{n.problem.map((p) => <p>{p}</p>)}</div>
+  </section>
+</Base>
+<style>
+  .case { background: var(--bg); color: var(--text); padding-block-end: clamp(2.5rem, calc(var(--m) * 2), 6rem); }
+  .open { display: grid; gap: 1.5rem; padding-block: 1.25rem clamp(2rem, calc(var(--m) * 1.5), 5rem); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+  .crumbs li:not(:last-child)::after { content: '/'; margin-inline-start: .5rem; color: var(--muted); }
+  .crumbs a { color: var(--text); display: inline-flex; min-block-size: 1.75rem; align-items: center; }
+  .logo { inline-size: clamp(3.5rem, 5vw, 5rem); color: #A2D4C9; }
+  .logo :global(svg) { inline-size: 100%; block-size: auto; }
+  :global([data-theme='light']) .logo { color: #2E5C46; }
+  h1 { max-inline-size: 17em; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.25rem; margin-block-start: clamp(2rem, calc(var(--m) * 3), 7rem); }
+  .facts div { border-block-start: 1px solid var(--edge); padding-block-start: .75rem; }
+  dt { color: var(--muted); font-size: .9375rem; }
+  dd { font-weight: 600; font-size: 1.1875rem; }
+  .problem { display: grid; gap: 1.5rem; }
+  .problem div { display: grid; gap: 1.25rem; max-inline-size: 38em; }
+  :global(:dir(ltr)) .btn :global(.icon) { transform: scaleX(-1); }
+  @media (min-width: 1024px) {
+    .open { grid-template-columns: repeat(30, minmax(0, 1fr)); column-gap: 0; }
+    .crumbs { grid-column: 1 / -1; }
+    .logo { grid-column: 1 / span 2; align-self: start; margin-block-start: .75rem; }
+    h1 { grid-column: 4 / -1; }
+    .lead { grid-column: 4 / span 17; }
+    .open .actions { grid-column: 22 / -1; align-self: end; justify-content: end; }
+    .media { padding-inline-start: calc(var(--gutter) + var(--m) * 3); }
+    .problem { grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 0; }
+    .problem h2 { grid-column: 1 / span 11; }
+    .problem div { grid-column: 14 / -1; }
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+// Phosphor Icons (MIT), copied in at build time.
+const files = import.meta.glob<string>(
+  '/node_modules/@phosphor-icons/core/assets/regular/{list,x,sun,moon,sliders-horizontal,arrow-up-left,arrow-left,envelope-simple,phone,whatsapp-logo,instagram-logo}.svg',
+  { query: '?raw', import: 'default', eager: true },
+);
+interface Props { name: string; flip?: boolean }
+const { name, flip = false } = Astro.props;
+const raw = files[`/node_modules/@phosphor-icons/core/assets/regular/${name}.svg`];
+if (!raw) throw new Error(`Unknown icon: ${name}`);
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+---
+<svg class:list={['icon', flip && 'icon--flip']} viewBox="0 0 256 256" aria-hidden="true" focusable="false" set:html={inner} />

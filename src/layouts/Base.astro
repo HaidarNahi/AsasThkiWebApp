@@ -1,0 +1,51 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import bootScript from '../scripts/boot.js?raw';
+import alexandria from '../assets/fonts/alexandria-ar.woff2?url';
+import alexandriaLa from '../assets/fonts/alexandria-la.woff2?url';
+import plexAr from '../assets/fonts/plex-ar-400.woff2?url';
+import plexLa from '../assets/fonts/plex-la-400.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Settings from '../components/Settings.astro';
+import { dict, href, type Locale } from '../i18n';
+import { isProduction, site } from '../config/site';
+interface Props { locale: Locale; path: string; title: string; description: string; noindex?: boolean; hidePlace?: boolean }
+const { locale, path, title, description, noindex = false, hidePlace } = Astro.props;
+const t = dict(locale);
+const abs = (p: string) => new URL(p, site.url).href;
+const index = isProduction && !noindex;
+---
+<!doctype html>
+<html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1533" />
+    <script is:inline set:html={bootScript} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={index ? 'index,follow,max-image-preview:large' : 'noindex'} />
+    {!noindex && (
+      <Fragment>
+        <link rel="canonical" href={abs(href(locale, path))} />
+        <link rel="alternate" hreflang="ar" href={abs(href('ar', path))} />
+        <link rel="alternate" hreflang="en" href={abs(href('en', path))} />
+        <link rel="alternate" hreflang="x-default" href={abs(href('en', path))} />
+      </Fragment>
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={locale === 'ar' ? alexandria : alexandriaLa} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={locale === 'ar' ? plexAr : plexLa} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header {locale} {path} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer {locale} {hidePlace} />
+    <Settings {locale} />
+    <script>import '../islands/ui';</script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+---
+import { dict, href, other, type Locale } from '../i18n';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = dict(locale), o = other(locale);
+const links = [['/work/', t.work], ['/services/', t.services], ['/articles/', t.articles], ['/about/', t.about]] as const;
+---
+<header class="head shell">
+  <a class="brand" href={href(locale, '/')} aria-current={path === '/' ? 'page' : undefined}><Mark /><span>{t.siteName}</span></a>
+  <button class="tool menu-btn js-only" type="button" aria-expanded="false" aria-controls="nav" data-menu data-open={t.menu} data-close={t.close}>
+    <span class="menu-btn__open"><Icon name="list" /></span><span class="menu-btn__close"><Icon name="x" /></span><span class="sr" data-label>{t.menu}</span>
+  </button>
+  <div class="tools">
+    <a class="tool tool--lang" href={href(o, path)} lang={o} hreflang={o} dir={o === 'ar' ? 'rtl' : 'ltr'}>{t.otherLang}</a>
+    <button class="tool js-only" type="button" data-theme-toggle data-light={t.toLight} data-dark={t.toDark} data-now-light={t.themeNow.light} data-now-dark={t.themeNow.dark}>
+      <span class="sun"><Icon name="sun" /></span><span class="moon"><Icon name="moon" /></span><span class="sr" data-label>{t.toLight}</span>
+    </button>
+    <button class="tool tool--settings js-only" type="button" data-settings-open aria-haspopup="dialog"><Icon name="sliders-horizontal" /><span class="sr">{t.settings.title}</span></button>
+  </div>
+  <nav class="nav" id="nav" aria-label={t.primaryNav}>
+    <ul>
+      {links.map(([p, label]) => <li><a href={href(locale, p)} aria-current={path.startsWith(p) ? (path === p ? 'page' : 'true') : undefined}>{label}</a></li>)}
+    </ul>
+    <a class="btn nav__cta" href="#contact">{t.start}</a>
+    <button class="btn btn--quiet nav__settings js-only" type="button" data-settings-open aria-haspopup="dialog"><Icon name="sliders-horizontal" />{t.settings.title}</button>
+  </nav>
+</header>
+<p class="sr" role="status" data-announce></p>
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; min-block-size: 4.5rem; background: var(--bg); position: relative; z-index: 20; }
+  .brand { display: inline-flex; align-items: center; gap: .75rem; min-block-size: 2.75rem; font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.4; color: var(--text); text-decoration: none; margin-inline-end: auto; }
+  .tools { display: flex; align-items: center; gap: .125rem; }
+  .tool { display: inline-grid; place-items: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; padding: 0 .5rem; border: 0; background: none; color: var(--text); cursor: pointer; border-radius: 4px; text-decoration: none; }
+  .tool:hover { background: var(--raised); }
+  .tool--lang { font-weight: 600; }
+  .menu-btn { order: 3; }
+  :global([data-theme='light']) .sun, :global([data-theme='dark']) .moon { display: none; }
+  .sun, .moon, .menu-btn span:not(.sr) { line-height: 0; }
+  [aria-expanded='false'] .menu-btn__close, [aria-expanded='true'] .menu-btn__open { display: none; }
+  .nav { order: 4; flex-basis: 100%; padding-block: .5rem 1.5rem; }
+  .nav ul { display: flex; flex-direction: column; }
+  .nav li a { display: flex; align-items: center; min-block-size: 3.5rem; border-block-end: 1px solid var(--line); color: var(--text); font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+  .nav li a[aria-current] { color: var(--link); }
+  .nav__cta { margin-block-start: 1.25rem; inline-size: 100%; }
+  .nav__settings { margin-block-start: .75rem; inline-size: 100%; }
+  .tools { margin-inline-end: -.25rem; }
+  @media (max-width: 639.98px) { .tool--settings { display: none; } .head { gap: 0; } }
+  @media (min-width: 640px) { .nav__settings { display: none; } }
+  @media (max-width: 1023.98px) { :global(.js) .nav:not([data-open]) { display: none; } }
+  @media (min-width: 1024px) {
+    .head { flex-wrap: nowrap; gap: calc(var(--m) * .5); }
+    .menu-btn { display: none; }
+    .brand { margin-inline-end: calc(var(--m) * 1); }
+    .nav { order: 0; flex: 1; display: flex; align-items: center; gap: calc(var(--m) * .6); padding: 0; }
+    .nav ul { flex-direction: row; gap: calc(var(--m) * .6); margin-inline-end: auto; }
+    .nav li a { min-block-size: 2.75rem; border: 0; font-size: 1rem; }
+    .nav li a:hover { text-decoration: underline; }
+    .nav li a[aria-current] { color: var(--text); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .5em; }
+    .nav__cta { margin: 0; inline-size: auto; min-block-size: 2.75rem; padding-inline: 1.375rem; order: 2; }
+    .tools { order: 5; }
+  }
+</style>

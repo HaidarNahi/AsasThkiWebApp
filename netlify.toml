@@ -1,11 +1,12 @@
 [build]
-  command = "npm run build"
+  command = "npm run build:site"
   publish = "dist"
 
-[build.environment]
-  NODE_VERSION = "22"
+[context.production.environment]
+  SITE_ENV = "production"
 
-# Redirects live in public/_redirects and headers in public/_headers, so both
-# travel *inside* dist/. This file is only read on Git-triggered builds — a
-# manual drag-and-drop deploy of the dist/ folder never sees it, and rules kept
-# here would silently vanish on that path.
+[context.deploy-preview.environment]
+  SITE_ENV = "preview"
+
+[context.branch-deploy.environment]
+  SITE_ENV = "preview"

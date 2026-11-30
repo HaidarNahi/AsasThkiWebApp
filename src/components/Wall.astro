@@ -1,0 +1,35 @@
+---
+// Decorative. The caption beside it explains the word, so the images have empty alt text.
+import type { Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const files = import.meta.glob<string>('../assets/posters/*.{avif,webp}', { query: '?url', import: 'default', eager: true });
+const url = (frame: string, theme: string, w: number, ext: string) => files[`../assets/posters/${frame}-${theme}-${locale}-${w}.${ext}`];
+const themes = ['dark', 'light'] as const;
+---
+<div class="wall" data-wall data-lang={locale}>
+  {themes.map((th) => (
+    <picture class={`poster poster--${th}`}>
+      <source media="(min-width: 1024px)" type="image/avif" sizes="100vw" srcset={`${url('desktop', th, 1440, 'avif')} 1440w, ${url('desktop', th, 2560, 'avif')} 2560w`} />
+      <source media="(min-width: 1024px)" type="image/webp" srcset={url('desktop', th, 1440, 'webp')} />
+      <source media="(min-width: 640px)" type="image/avif" srcset={url('tablet', th, 1680, 'avif')} />
+      <source media="(min-width: 640px)" type="image/webp" srcset={url('tablet', th, 1680, 'webp')} />
+      <source type="image/avif" srcset={url('phone', th, 1080, 'avif')} />
+      <img src={url('phone', th, 1080, 'webp')} width="1080" height="932" alt="" decoding="async" loading={th === 'dark' ? 'eager' : 'lazy'} fetchpriority={th === 'dark' ? 'high' : 'auto'} />
+    </picture>
+  ))}
+</div>
+<script>import '../islands/wall/loader';</script>
+<style is:global>
+  @layer components {
+    .wall { position: relative; overflow: hidden; background: #122560; block-size: max(40svh, 100vw / 2); min-block-size: 80vw; contain: strict; }
+    [data-theme='light'] .wall { background: #DDF7B3; }
+    .poster, .poster img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+    [data-theme='light'] .poster--dark, [data-theme='dark'] .poster--light { display: none; }
+    .wall canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; transition: opacity 250ms linear; }
+    .wall canvas[data-ready] { opacity: 1; }
+    @media (min-width: 640px) { .wall { block-size: max(44svh, 100vw / 1.8); min-block-size: 0; } }
+    @media (min-width: 1024px) { .wall { block-size: max(clamp(400px, 54svh, 640px), 100vw / 3.4); } }
+    @media print { .wall canvas { display: none; } }
+  }
+</style>

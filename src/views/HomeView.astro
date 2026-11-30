@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Wall from '../components/Wall.astro';
+import Icon from '../components/Icon.astro';
+import NarjesShots from '../components/NarjesShots.astro';
+import { dict, href, monthYear, type Locale } from '../i18n';
+import { facts } from '../config/facts';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = dict(locale), h = t.homePage, n = t.narjes;
+---
+<Base {locale} path="/" title={h.metaTitle} description={h.description}>
+  <Wall {locale} />
+  <section class="intro shell">
+    <p class="caption small muted">{h.caption}</p>
+    <h1 class="display">{h.title}</h1>
+    <p class="lead">{h.lead}</p>
+    <div class="actions">
+      <a class="btn" href="#contact">{t.contact.tell}</a>
+      <a class="textlink" href="#work">{h.see}</a>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <h2 class="shell work__title" id="work-title">{h.workTitle}</h2>
+    <article class="row world-narjes">
+      <div class="shell row__in">
+        <div class="row__media"><NarjesShots {locale} brief /></div>
+        <div class="row__text">
+          <h3><a href={href(locale, '/work/narjes/')}>{n.rowTitle}</a></h3>
+          <p>{n.rowText}</p>
+          <p class="small muted">{n.rowStatus(monthYear(locale, facts.narjes.productionSince), monthYear(locale, facts.narjes.storefrontSince))}</p>
+          <div class="actions">
+            <a class="btn" href={href(locale, '/work/narjes/')}>{n.read}</a>
+            <a class="textlink" href={facts.narjes.store} rel="noopener">{n.open}<Icon name="arrow-up-left" flip={false} /><span class="sr">({t.newSite})</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</Base>
+<style>
+  .intro { display: grid; gap: 1.5rem; padding-block: 1rem clamp(3.5rem, calc(var(--m) * 2.5), 8rem); }
+  .display { max-inline-size: 18em; }
+  .work__title { padding-block-end: calc(var(--m) * 1); }
+  .row { background: var(--bg); color: var(--text); }
+  .row__in { display: grid; gap: 2rem; padding-block: clamp(2rem, calc(var(--m) * 2), 6rem) clamp(2.5rem, calc(var(--m) * 2.5), 7rem); }
+  .row__media { min-inline-size: 0; }
+  .row__text { display: grid; gap: 1.25rem; align-content: center; min-inline-size: 0; }
+  .row h3 { font-size: clamp(1.5rem, 2.2vw, 2.25rem); }
+  .row h3 a { color: inherit; text-decoration: none; }
+  .row h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  :global(:dir(ltr)) .textlink :global(.icon) { transform: scaleX(-1); }
+  @media (min-width: 640px) { .row__text { margin-block-start: calc(var(--m) * 1); } }
+  @media (min-width: 1024px) {
+    .intro { grid-template-columns: repeat(30, minmax(0, 1fr)); column-gap: 0; row-gap: .75rem; }
+    .caption, .display { grid-column: 1 / -1; }
+    .lead { grid-column: 1 / span 17; margin-block-start: .75rem; }
+    .intro .actions { grid-column: 20 / -1; align-self: end; }
+    .row__in { grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 0; align-items: center; }
+    .row__text { grid-column: 1 / span 10; grid-row: 1; margin: 0; }
+    /* Half a project column further out, like the next course in a brick wall */
+    .row__media { grid-column: 12 / -1; grid-row: 1; margin-inline-end: calc(var(--m) * -1.5); }
+  }
+</style>

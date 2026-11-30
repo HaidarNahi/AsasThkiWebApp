@@ -1,126 +1,39 @@
-/* ==========================================================================
-   Asas Thaki — Design tokens
-   Brand: #1E3A8A (foundation navy) · #00AEFF (smart cyan)
-   ========================================================================== */
+@layer tokens, reset, base, layout, components, prefs;
 
-/* ---------- Fonts ---------- */
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/Inter-Variable.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F,
-    U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
-}
+@font-face { font-family: Alexandria; src: url('../assets/fonts/alexandria-ar.woff2') format('woff2'); font-weight: 600 800; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F; }
+@font-face { font-family: Alexandria; src: url('../assets/fonts/alexandria-la.woff2') format('woff2'); font-weight: 600 800; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+2190-2199; }
+@font-face { font-family: Plex; src: url('../assets/fonts/plex-ar-400.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F; }
+@font-face { font-family: Plex; src: url('../assets/fonts/plex-la-400.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+2080-2089, U+2190-2199; }
+@font-face { font-family: Plex; src: url('../assets/fonts/plex-ar-600.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+200C-200F; }
+@font-face { font-family: Plex; src: url('../assets/fonts/plex-la-600.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+2080-2089, U+2190-2199; }
 
-@font-face {
-  font-family: 'Plex Mono';
-  src: url('/fonts/IBMPlexMono-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Plex Mono';
-  src: url('/fonts/IBMPlexMono-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Plex Mono';
-  src: url('/fonts/IBMPlexMono-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Plex Arabic';
-  src: url('/fonts/IBMPlexSansArabic-400.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Plex Arabic';
-  src: url('/fonts/IBMPlexSansArabic-500.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Plex Arabic';
-  src: url('/fonts/IBMPlexSansArabic-600.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Plex Arabic';
-  src: url('/fonts/IBMPlexSansArabic-700.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-
+@layer tokens {
 :root {
-  /* ---------- Brand ---------- */
-  --brand-deep: #1e3a8a;
-  --brand: #00aeff;
-  --brand-soft: #67d3ff;
-  --brand-dim: #0b6fa8;
+  --display: Alexandria, 'Segoe UI', Tahoma, sans-serif;
+  --text-font: Plex, 'Segoe UI', Tahoma, sans-serif;
+  /* One module is one brick of the hero wall. The page is laid out in bricks. */
+  --m: calc(100vw / 23);
+  --gutter: max(16px, var(--m));
+  --fast: 120ms; --base: 220ms;
+  --ease: cubic-bezier(.2, 0, 0, 1);
 
-  /* ---------- Surfaces ---------- */
-  --void: #04060d;
-  --bg: #05080f;
-  --bg-alt: #070b16;
-  --surface: rgba(255, 255, 255, 0.028);
-  --surface-2: rgba(255, 255, 255, 0.05);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --line-brand: rgba(0, 174, 255, 0.32);
-
-  /* ---------- Text ---------- */
-  --text: #eaf1fb;
-  --text-2: #a9b8d0;
-  --text-3: #6b7c99;
-
-  /* ---------- Effects ---------- */
-  --glow-brand: 0 0 0 1px rgba(0, 174, 255, 0.25), 0 8px 40px -8px rgba(0, 174, 255, 0.45);
-  --shadow-lift: 0 24px 70px -30px rgba(0, 0, 0, 0.9);
-  --grad-brand: linear-gradient(100deg, var(--brand-soft), var(--brand) 45%, #2f6bff 100%);
-  --grad-line: linear-gradient(90deg, transparent, var(--line-strong) 18%, var(--line-strong) 82%, transparent);
-
-  /* ---------- Typography ---------- */
-  --font-sans: 'Inter', 'Plex Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-
-  --step--1: clamp(0.78rem, 0.74rem + 0.18vw, 0.875rem);
-  --step-0: clamp(0.95rem, 0.9rem + 0.22vw, 1.06rem);
-  --step-1: clamp(1.12rem, 1.02rem + 0.5vw, 1.4rem);
-  --step-2: clamp(1.4rem, 1.2rem + 1vw, 2rem);
-  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3.1rem);
-  --step-4: clamp(2.2rem, 1.6rem + 2.9vw, 3.9rem);
-  --step-5: clamp(2.7rem, 1.75rem + 4.1vw, 5.6rem);
-
-  /* ---------- Space & rhythm ---------- */
-  --gutter: clamp(1.15rem, 0.6rem + 2.6vw, 3.5rem);
-  --shell: 1360px;
-  --section-y: clamp(5rem, 3rem + 9vw, 11rem);
-  --radius: 16px;
-  --radius-lg: 26px;
-
-  /* ---------- Motion ---------- */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --dur: 0.6s;
-
-  /* ---------- Live pointer channel (written by JS) ---------- */
-  --mx: 50vw;
-  --my: 50vh;
-  --mxn: 0.5; /* normalised 0..1 */
-  --myn: 0.5;
-  --scroll: 0;
-  --header-h: 76px;
+  --bg: #0B1533; --raised: #111F47; --block: #1E3A8A; --text: #F3FAE3; --muted: #B4C2E0;
+  --line: #2A3B6E; --edge: #6F86C9; --accent: #E7FFC1; --on-accent: #0B1533; --link: #5CC8FF;
+  --focus: #E7FFC1; --logo-base: #E7FFC1;
+  --foot-bg: #1E3A8A; --foot-text: #E7FFC1; --foot-accent: #E7FFC1; --foot-on-accent: #14275F;
+  color-scheme: dark;
 }
+:root[data-theme='light'] {
+  --bg: #F7FCEC; --raised: #FFFFFF; --block: #E7FFC1; --text: #13235A; --muted: #44538A;
+  --line: #CFE3AE; --edge: #5F70A8; --accent: #1E3A8A; --on-accent: #E7FFC1; --link: #005E9E;
+  --focus: #1E3A8A; --logo-base: #1E3A8A;
+  --foot-bg: #E7FFC1; --foot-text: #1E3A8A; --foot-accent: #1E3A8A; --foot-on-accent: #E7FFC1;
+  color-scheme: light;
+}
+@media (min-width: 640px) { :root { --m: calc(100vw / 29); --gutter: calc(var(--m) * 2); } }
+@media (min-width: 1024px) { :root { --m: min(100vw / 36, 48px); --gutter: max(var(--m) * 3, (100vw - 1440px) / 2); } }
 
-/* Arabic mode prefers the Arabic family first so latin numerals still match. */
-html[lang='ar'] {
-  --font-sans: 'Plex Arabic', 'Inter', system-ui, sans-serif;
+/* Each product's page and row use its own colours. */
+.world-narjes { --bg: #172E24; --raised: #1F3D30; --text: #EEF4F0; --muted: #B5D0C2; --line: #2E5C46; --edge: #8DB6A2; --accent: #A2D4C9; --on-accent: #172E24; --link: #A2D4C9; --focus: #A2D4C9; }
+:root[data-theme='light'] .world-narjes { --bg: #D8EBE5; --raised: #F2F4F1; --text: #1F3D30; --muted: #264C3A; --line: #A2D4C9; --edge: #3E7059; --accent: #2E5C46; --on-accent: #FFFFFF; --link: #1F3D30; --focus: #264C3A; }
 }

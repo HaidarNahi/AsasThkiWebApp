@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { dict, href, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = dict(locale);
+const missing = new Set(['9-1', '10-1', '10-2']);
+---
+<Base {locale} path="/" title={`${t.notFound.title} | ${t.siteName}`} description={t.notFound.text} noindex>
+  <svg class="bricks" viewBox="0 0 360 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    {Array.from({ length: 4 }, (_, y) => Array.from({ length: 18 }, (_, x) => !missing.has(`${x}-${y}`) && <rect x={x * 20 + 0.5} y={y * 20 + 0.5} width="19" height="19" rx="1" />))}
+  </svg>
+  <section class="section shell nf">
+    <h1>{t.notFound.title}</h1>
+    <p class="lead">{t.notFound.text}</p>
+    <div class="actions"><a class="btn" href={href(locale, '/')}>{t.home}</a><a class="textlink" href={`${href(locale, '/')}#work`}>{t.work}</a><a class="textlink" href="#contact">{t.contact.tell}</a></div>
+  </section>
+</Base>
+<style>
+  .bricks { inline-size: 100%; block-size: clamp(8rem, 22vw, 20rem); fill: var(--block); }
+  .nf { display: grid; gap: 1.5rem; }
+</style>
